@@ -67,6 +67,8 @@ export default async function runAction(nango: NangoAction, input: QueryInput): 
 	const { database, collection = '' } = await nango.getMetadata<{ database: string; collection?: string }>();
 	const res = await nango.post({
 		endpoint: '/query',
+		// Names this integration, so HydraDB counts the request as plugin traffic.
+		headers: { 'X-HydraDB-Client': 'hydradb-nango-plugin/0.1.0' },
 		data: {
 			database,
 			collection,
