@@ -34,6 +34,11 @@ metadata carries `{ database, collection? }`, which the actions read per call.
 npx nango deploy <env>
 ```
 
+## Test
+
+`node --test` checks the request each action hands to Nango. It needs Node.js
+23.6 or later, which runs the TypeScript actions directly.
+
 ## Usage
 
 Create a HydraDB connection with an API key and set its metadata. Call
